@@ -1,0 +1,38 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: warehouse
+      MYSQL_USER: user
+      MYSQL_PASSWORD: pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysqldata:/var/lib/mysql
+
+  json-server:
+    image: node:16
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: node server.js
+    ports:
+      - "3000:3000"
+
+  # Simple web UI for data viewing
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
+
+  # Simplified Airbyte setup
+  airbyte-webapp:
+    image: airbyte/webapp:0.50.33
+    environment:
+      - API_URL=/api/v1/
+    ports:
+      - "8000:80"
+
+volumes:
+  mysqldata:
