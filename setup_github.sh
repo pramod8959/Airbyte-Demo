@@ -1,48 +1,92 @@
-#!/bin/bash
+#!/bin/bash#!/bin/bash
 
-# GitHub Setup Script for Airbyte Demo
-# Run this script after installing Xcode command line tools
 
-echo "🚀 Setting up GitHub repository for Airbyte Demo..."
-echo "=================================================="
 
-# Check if git is available
-if ! command -v git &> /dev/null; then
-    echo "❌ Git is not available. Please install Xcode command line tools first:"
-    echo "   xcode-select --install"
-    exit 1
-fi
+# GitHub Setup Script for Airbyte Demo# GitHub Setup Script for Airbyte Demo
 
-# Initialize git repository
-echo "📁 Initializing git repository..."
-git init
+# Run this script after installing Xcode command line tools# Run this script after installing Xcode command line tools
 
-# Configure git user (update with your details)
-echo "👤 Configuring git user..."
-git config user.name "Pramod Dewangan"
-git config user.email "pramod8959@gmail.com"
 
-# Create .gitignore file
-echo "📝 Creating .gitignore..."
-cat > .gitignore << EOF
+
+echo "🚀 Setting up GitHub repository for Airbyte Demo..."echo "🚀 Setting up GitHub repository for Airbyte Demo..."
+
+echo "=================================================="echo "=================================================="
+
+
+
+# Check if git is available# Check if git is available
+
+if ! command -v git &> /dev/null; thenif ! command -v git &> /dev/null; then
+
+    echo "❌ Git is not available. Please install Xcode command line tools first:"    echo "❌ Git is not available. Please install Xcode command line tools first:"
+
+    echo "   xcode-select --install"    echo "   xcode-select --install"
+
+    exit 1    exit 1
+
+fifi
+
+
+
+# Initialize git repository# Initialize git repository
+
+echo "📁 Initializing git repository..."echo "📁 Initializing git repository..."
+
+git initgit init
+
+
+
+# Configure git user (update with your details)# Configure git user (update with your details)
+
+echo "👤 Configuring git user..."echo "👤 Configuring git user..."
+
+git config user.name "Pramod Dewangan" git config user.name "Pramod Dewangan"
+
+git config user.email "pramod8959@gmail.com"git config user.email "pramod8959@gmail.com"
+
+
+
+# Add all files to staging# Create .gitignore file
+
+echo "📦 Adding files to git..."echo "📝 Creating .gitignore..."
+
+git add .cat > .gitignore << EOF
+
 # Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-env/
-venv/
-ENV/
-*.egg-info/
 
-# Docker
-.docker/
+# Create initial commit__pycache__/
+
+echo "💾 Creating initial commit..."*.py[cod]
+
+git commit -m "🎉 Initial commit: Complete Airbyte Demo with ETL Pipeline"*$py.class
+
+*.so
+
+# Add remote repository.Python
+
+echo "🔗 Adding remote repository..."env/
+
+git remote add origin https://github.com/pramod8959/Airbyte-Demo.gitvenv/
+
+ENV/
+
+# Instructions for authentication*.egg-info/
+
+echo "🔐 To push to GitHub:"
+
+echo "   1. Generate a personal access token at: https://github.com/settings/tokens"# Docker
+
+echo "   2. Run: git remote set-url origin https://YOUR_TOKEN@github.com/pramod8959/Airbyte-Demo.git".docker/
+
+echo "   3. Run: git push -u origin main"
 
 # IDE
-.vscode/
-.idea/
-*.swp
+
+echo "==================================================".vscode/
+
+echo "✅ Repository setup complete!".idea/
+
+echo "🎉 Your data integration project is ready for GitHub!"*.swp
 *.swo
 
 # OS
